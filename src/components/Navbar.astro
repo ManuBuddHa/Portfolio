@@ -1,0 +1,17 @@
+---
+const links = [
+    {label:"Home",href:"#home"},
+    {label:"Projects",href:"#projects"},
+    {label:"Experience",href:"#experience"},
+    {label:"Skills",href:"#skills"},
+    {label:"Contact",href:"#contact"}
+]
+---
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-zinc-900/80 backdrop-blur border-b border-green-500/30 shadow-lg shadow-black/50">
+    <h2 id="#home" class="text-4xl">Manukrishna M S</h2>
+    <div class="links flex gap-6">
+        {links.map((link)=>(
+            <a href={link.href} class="text-xl hover:text-green-400 transition-colors">{link.label}</a>
+        ))}
+    </div>
+</nav>
