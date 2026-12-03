@@ -1,0 +1,38 @@
+---
+const skillSet = [
+    {
+        title:"FRONTEND",
+        skills:["HTML","CSS","JavaScript","React","Astro","TailwindCSS","Bootstrap"]
+    },
+    {
+        title:"BACKEND",
+        skills:["Python","Django","NodeJS","Express","Flask"]
+    },
+    {
+        title:"DATABASES",
+        skills:["PostgreSQL","MongoDB","SQLite3"]
+    },
+    {
+        title:"TOOLS",
+        skills:["Git","GitHub","AI","Postman","Linux Commands","Figma"]
+    }
+];
+---
+<section id="skills" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
+  <h2 class="mb-10 font-mono text-2xl font-bold">
+    <span class="text-green-400">$</span> cat skills.txt
+  </h2>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {skillSet.map((group) => (
+      <div class="rounded-lg border border-zinc-700 bg-zinc-900 p-5">
+        <h3 class="mb-4 font-mono text-green-400">{group.title}</h3>
+        <ul class="flex flex-wrap gap-2">
+          {group.skills.map((skill) => (
+            <li class="rounded font-bold bg-zinc-800 px-3 py-1 text-sm">{skill}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
