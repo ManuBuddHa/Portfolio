@@ -8,10 +8,53 @@ const links = [
 ]
 ---
 <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-zinc-900/80 backdrop-blur border-b border-green-500/30 shadow-lg shadow-black/50">
-    <h2 id="#home" class="text-4xl">Manukrishna M S</h2>
-    <div class="links flex gap-6">
-        {links.map((link)=>(
-            <a href={link.href} class="text-xl hover:text-green-400 transition-colors">{link.label}</a>
-        ))}
+    <h2 id="home" class="text-2xl font-bold">Manukrishna M S</h2>
+    <div class="hidden gap-6 md:flex">
+      {links.map((l) => (
+        <a href={l.href} class="transition-colors hover:text-green-400">{l.label}</a>
+      ))}
     </div>
+
+    <button id="menu-btn" class="text-2xl md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5" aria-label="Toggle menu" aria-expanded="false">
+        <span id="bar-1" class="w-6 h-0.5 bg-zinc-400 transition-all duration-300 ease-in-out"></span>
+        <span id="bar-2" class="w-6 h-0.5 bg-zinc-400 transition-all duration-300 ease-in-out"></span>
+        <span id="bar-3" class="w-6 h-0.5 bg-zinc-400 transition-all duration-300 ease-in-out"></span>
+    </button>
+
+    <div id="mobile-menu" class="hidden fixed right-0 top-16 backdrop-blur bg-zinc-900/80 flex-col gap-4 border border-green-800 px-6 py-4 md:hidden">
+    {links.map((l) => (
+      <a href={l.href} class="mobile-link hover:text-green-400">{l.label}</a>
+    ))}
+  </div>
 </nav>
+
+<script>
+  const btn = document.getElementById("menu-btn") as HTMLButtonElement;
+  const menu = document.getElementById("mobile-menu") as HTMLElement;
+  const bar1 = document.getElementById("bar-1") as HTMLElement;
+  const bar2 = document.getElementById("bar-2") as HTMLElement;
+  const bar3 = document.getElementById("bar-3") as HTMLElement;
+
+  function toggle(open?: boolean) {
+    const isOpen = open ?? menu.classList.contains("hidden");
+    
+    
+    menu.classList.toggle("hidden", !isOpen);
+    menu.classList.toggle("flex", isOpen);
+    btn.setAttribute("aria-expanded", String(isOpen));
+
+    
+    bar1.classList.toggle("translate-y-2", isOpen);
+    bar1.classList.toggle("rotate-45", isOpen);
+    
+    bar2.classList.toggle("opacity-0", isOpen);
+    
+    bar3.classList.toggle("-translate-y-2", isOpen);
+    bar3.classList.toggle("-rotate-45", isOpen);
+  }
+
+  btn.addEventListener("click", () => toggle());
+  document
+    .querySelectorAll(".mobile-link")
+    .forEach((a) => a.addEventListener("click", () => toggle(false)));
+</script>
