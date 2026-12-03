@@ -1,0 +1,66 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+const projects = [
+    {
+        title: "Parkinson's Disease Detection Using Machine Learning",
+        description:
+            "Detecting Parkinson's Disease using Spiral Drawings and Voice Features of Patients. Added a chatbot using OpenAI API so patients can enquire about disease.",
+        tech: ["Python", "Machine Learning", "ANN", "CNN"],
+        github: ""
+    },
+    {
+        title: "ChatzKeep",
+        description: "Created a Chat Application in MERN and NextJS, Under Development",
+        tech: ["MongoDB", "NextJS", "NodeJS", "ExpressJS"],
+        github: "https://www.github.com/ManuBuddHa/Chatzkeep"
+    },
+    {
+        title: "Voice Search Bot",
+        description:
+            "Integreated Google API for Voice command searches from Terminal",
+        tech: ["Python","API"],
+        github: "https://github.com/ManuBuddHa/VoiceSearchBot"
+    },
+    {
+        title: "Library Management System",
+        description:
+            "Created a Library Management System for local library. Currently on development as Library Database hasn't granted yet.",
+        tech: ["ReactJS","MongoDB","NodeJS","ExpressJS"],
+        github: "https://github.com/ManuBuddHa/BookStore"
+    },
+    {
+        title: "Tic-Tac-Toe",
+        description:
+            "Created a web version of Tic-Tac-Toe Game using JavaScript as a part of Learning from the Odin Project",
+        tech: ["HTML","CSS","JavaScript"],
+        github: "https://github.com/ManuBuddHa/TicTacToe",
+        live:"https://manubuddha.github.io/TicTacToe/"
+    },
+    {
+        title: "Rock Paper Scissor",
+        description:
+            "Created a web version of Rock, Paper, Scissors Game using JavaScript as a part of Learning from the Odin Project",
+        tech: ["HTML","CSS","JavaScript"],
+        github: "https://github.com/ManuBuddHa/RockPaperScissor",
+        live: "https://manubuddha.github.io/RockPaperScissor/"
+    },
+    {
+        title: "To-Do Web Application",
+        description:
+            "Created a web version of To-Do Application using FLASK/Python and SQLite3",
+        tech: ["HTML","CSS","Python","SQLite3","Flask"],
+        github: "https://github.com/ManuBuddHa/FlaskToDoApp",
+    },
+];
+---
+
+<section id="projects" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
+    <h2 class="mb-10 font-mono text-2xl font-bold">
+        <span class="text-green-400">$</span> ls projects/
+    </h2>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((p) => (
+            <ProjectCard {...p} />
+        ))}
+    </div>
+</section>

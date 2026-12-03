@@ -1,6 +1,43 @@
 ---
-const {title, description, tech, github} = Astro.props;
+const { title, description, tech, github, live } = Astro.props;
 ---
+
 <article class="overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900">
-    
+    <div class="space-y-3 p-5">
+        <h3 class="text-lg font-bold">{title}</h3>
+        <p class="text-sm text-zinc-400">{description}</p>
+        <ul class="flex flex-wrap gap-2">
+            {tech.map((t: Text) => (
+                <li class="rounded bg-zinc-800 px-2 py-1 font-mono text-xs text-green-400">
+                    {t}
+                </li>
+            ))}
+        </ul>
+        <div class="flex gap-3 justify-center">
+                {github && (
+                    <div class="text-sm mt-8 bg-blue-800 rounded-lg text-zinc-100 hover:bg-zinc-100 transition-all duration-300 w-30 flex align-center justify-center">
+                    <a
+                        href={github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-bold hover:text-blue-700 px-1 py-2"
+                    >
+                        Github Link
+                    </a>
+                    </div>
+                )}
+
+            {live && (
+                <div class="text-sm mt-8 bg-red-800 rounded-lg text-zinc-100 hover:bg-zinc-100 transition-all duration-300 w-30 flex align-center justify-center">
+                    <a
+                        href={live}
+                        target="_blank"
+                        class="font-bold hover:text-red-700 px-1 py-2"
+                    >
+                        Live Link
+                    </a>
+                </div>
+            )}
+        </div>
+    </div>
 </article>
