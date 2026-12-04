@@ -1,0 +1,45 @@
+---
+const contacts = [
+    {
+        label: "Email",
+        value: "manukrishna.me@gmail.com",
+        href: "mailto:manukrishna.me@gmail.com",
+    },
+    {
+        label: "LinkedIn",
+        value: "linkedin.com/in/manukrishnams",
+        href: "https://www.linkedin.com/in/manukrishnams",
+    },
+    {
+        label: "GitHub",
+        value: "github.com/ManuBuddHa",
+        href: "https://www.github.com/ManuBuddHa",
+    },
+];
+---
+
+<section id="contact" class="mx-auto max-w-3xl scroll-mt-20 px-4 py-20">
+    <h2 class="mb-4 font-mono text-2xl font-bold">
+        <span class="text-green-400">$</span> ./contact.sh
+    </h2>
+    <p class="mb-8 text-zinc-400">
+        I'm open to Python, full stack and AI application roles. If you have an
+        opening or just want to talk about a project, get in touch.
+    </p>
+
+    <ul class="space-y-3">
+        {contacts.map((c) => (
+            <li class="flex flex-col gap-1 rounded-lg border border-zinc-700 bg-zinc-900 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <span class="font-mono text-sm text-green-400">{c.label}</span>
+                <a
+                    href={c.href}
+                    target={c.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    class="break-all transition-colors hover:text-green-400"
+                >
+                    {c.value}
+                </a>
+            </li>
+        ))}
+    </ul>
+</section>
